@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZYRO. — AI Web Agency | Future-Ready Websites at AI Speed</title>
+  <meta name="description" content="ZYRO. is a futuristic, premium AI web agency. We build stunning, conversion-focused websites and SaaS dashboards in just 24 hours using advanced AI automation.">
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Link Custom Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+  
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6367FF',
+            secondary: '#8494FF',
+            accent: '#C9BEFF',
+            softHighlight: '#FFDBFD',
+            darkText: '#111111',
+            lightText: '#666666',
+            glassBg: 'rgba(255, 255, 255, 0.45)',
+          },
+          borderRadius: {
+            '2xl': '20px',
+            '3xl': '24px',
+            '4xl': '32px',
+          },
+          fontFamily: {
+            sans: ['Inter Tight', 'Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-darkText selection:bg-[#6367FF]/10 selection:text-[#6367FF]">
+
+  <!-- Custom Cursor Elements -->
+  <div id="custom-cursor" class="custom-cursor hidden md:block"></div>
+  <div id="custom-cursor-trail" class="custom-cursor-trail hidden md:block"></div>
+
+  <!-- Page Reveal Loader -->
+  <div id="page-loader" class="reveal-overlay">
+    <div class="flex flex-col items-center gap-4">
+      <div class="flex items-center gap-1.5 mb-2">
+        <span class="font-display font-extrabold tracking-tighter text-2xl">ZYRO<span class="text-[#6367FF]">.</span></span>
+      </div>
+      <div class="reveal-progress-bar">
+        <div id="loader-progress-fill" class="reveal-progress-fill"></div>
+      </div>
+      <span id="loader-percent" class="text-[10px] font-bold tracking-widest text-[#6367FF] uppercase">0%</span>
+      <span class="text-[9px] text-slate-400 font-semibold tracking-wider">SYSTEM INITIALIZING</span>
+    </div>
+  </div>
+
+  <!-- Background Decorative Canvas -->
+  <div class="mesh-gradient-container">
+    <div class="mesh-orb mesh-orb-1"></div>
+    <div class="mesh-orb mesh-orb-2"></div>
+    <div class="mesh-orb mesh-orb-3"></div>
+    <div class="mesh-orb mesh-orb-4"></div>
+  </div>
+  <div class="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none z-[1]"></div>
+
+  <!-- 1. Header / Navbar -->
+  <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between glass-panel px-6 py-3.5 rounded-full border border-black/[0.03]">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2 hover-trigger">
+        <span class="font-display font-extrabold tracking-tighter text-xl text-darkText">ZYRO<span class="text-primary">.</span></span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium text-lightText">
+        <a href="#services" class="hover:text-primary transition-colors hover-trigger">Services</a>
+        <a href="#workflow" class="hover:text-primary transition-colors hover-trigger">Workflow</a>
+        <a href="#cases" class="hover:text-primary transition-colors hover-trigger">Case Studies</a>
+        <a href="#pricing" class="hover:text-primary transition-colors hover-trigger">Pricing</a>
+        <a href="#faq" class="hover:text-primary transition-colors hover-trigger">FAQ</a>
+      </nav>
+
+      <!-- CTA Button Actions -->
+      <div class="flex items-center gap-3">
+        <a href="#booking" class="hidden sm:inline-block text-[13px] font-medium text-lightText hover:text-darkText px-4 py-2 hover-trigger">
+          Book Strategy Call
+        </a>
+        <button onclick="openOnboardingModal()" class="magnetic-btn hover-trigger bg-darkText hover:bg-primary text-white text-[12px] font-bold px-5 py-2.5 rounded-full shadow-[0_4px_12px_rgba(0,0,0,0.06)] flex items-center gap-1.5 transition-all">
+          <span class="btn-text flex items-center gap-1.5">
+            Start Your Project
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section id="hero" class="relative min-h-screen pt-32 pb-20 px-6 flex items-center justify-center z-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      
+      <!-- Left Side - Content -->
+      <div class="lg:col-span-7 flex flex-col items-start text-left gap-6 md:pr-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/5 border border-primary/10 rounded-full text-[11px] font-semibold text-primary tracking-wide">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          Revolutionizing Web Development
+        </div>
+        
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-darkText leading-[1.08] tracking-tight">
+          <span class="inline-block hero-title-reveal opacity-0 translate-y-[30px] transition-all">We build</span> <br class="hidden md:inline">
+          <span class="inline-block hero-title-reveal opacity-0 translate-y-[30px] transition-all text-primary bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">websites at</span> <br>
+          <span class="inline-block hero-title-reveal opacity-0 translate-y-[30px] transition-all">AI speed<span class="text-primary font-sans">.</span></span>
+        </h1>
+        
+        <p class="hero-sub-reveal opacity-0 translate-y-[30px] transition-all text-[15px] md:text-lg text-lightText font-normal leading-relaxed max-w-lg">
+          ZYRO helps startups and brands launch stunning AI-powered websites faster than ever — from concept to deployment in just 24 hours.
+        </p>
+
+        <!-- CTA Action row -->
+        <div class="hero-cta-reveal opacity-0 scale-[0.95] transition-all flex flex-wrap items-center gap-4 mt-2">
+          <button onclick="openOnboardingModal()" class="magnetic-btn hover-trigger bg-primary hover:bg-primary/95 text-white font-bold text-sm px-7 py-4 rounded-full shadow-[0_8px_24px_rgba(99,103,255,0.25)] hover:shadow-[0_8px_32px_rgba(99,103,255,0.4)] flex items-center gap-2 transition-all">
+            <span class="btn-text flex items-center gap-2">
+              Start Your Project
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path></svg>
+            </span>
+          </button>
+          
+          <a href="#cases" class="magnetic-btn hover-trigger bg-white hover:bg-slate-50 text-darkText font-bold text-sm px-7 py-4 rounded-full border border-black/[0.06] shadow-sm flex items-center gap-2 transition-all">
+            <span class="btn-text">View Case Studies</span>
+          </a>
+        </div>
+
+        <!-- Social Proof row -->
+        <div class="hero-cta-reveal opacity-0 scale-[0.95] transition-all flex items-center gap-3.5 mt-4 pt-4 border-t border-black/[0.04] w-full max-w-sm">
+          <div class="flex -space-x-2">
+            <div class="w-8 h-8 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-[10px] font-bold">A</div>
+            <div class="w-8 h-8 rounded-full border-2 border-white bg-[#C9BEFF] flex items-center justify-center text-[10px] font-bold">M</div>
+            <div class="w-8 h-8 rounded-full border-2 border-white bg-[#FFDBFD] flex items-center justify-center text-[10px] font-bold">K</div>
+            <div class="w-8 h-8 rounded-full border-2 border-white bg-slate-800 text-white flex items-center justify-center text-[10px] font-bold">120+</div>
+          </div>
+          <div class="flex flex-col gap-0.5 text-left">
+            <div class="flex items-center gap-0.5">
+              <!-- Star icons -->
+              <svg class="w-3.5 h-3.5 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+              <svg class="w-3.5 h-3.5 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+              <svg class="w-3.5 h-3.5 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+              <svg class="w-3.5 h-3.5 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+              <svg class="w-3.5 h-3.5 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+            </div>
+            <p class="text-[11px] text-lightText font-medium">Loved by 120+ founders globally</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side - Interactive AI Dashboard -->
+      <div class="lg:col-span-5 relative hero-mockup-reveal opacity-0 translate-x-[40px] scale-[0.98] transition-all z-20">
+        <!-- Floating orbs behind the dashboard -->
+        <div class="absolute -top-10 -left-10 w-40 h-40 bg-accent/20 rounded-full blur-2xl"></div>
+        <div class="absolute -bottom-10 -right-10 w-44 h-44 bg-softHighlight/30 rounded-full blur-2xl"></div>
+
+        <!-- Glassmorphism Dashboard Panel -->
+        <div class="w-full bg-white/45 backdrop-blur-xl border border-black/[0.05] shadow-[0_24px_64px_rgba(99,103,255,0.08)] rounded-3xl overflow-hidden relative flex flex-col min-h-[460px]">
+          
+          <!-- Mockup Top Bar -->
+          <div class="flex items-center justify-between border-b border-black/[0.04] px-4 py-3 bg-white/90">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-green-400"></span>
+            </div>
+            <div class="text-[10px] text-lightText font-semibold flex items-center gap-1 px-3 py-1 bg-black/[0.03] rounded-full border border-black/[0.02]">
+              <svg class="w-2.5 h-2.5 text-[#6367FF]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"></path></svg>
+              <span>zyro.ai/workspace</span>
+            </div>
+            <div class="w-10"></div>
+          </div>
+
+          <!-- AI Console Terminal Overlay -->
+          <div class="bg-slate-900 text-slate-300 p-3.5 font-mono text-[10px] flex items-center justify-between gap-2 border-b border-slate-800">
+            <div class="flex items-center gap-2 overflow-hidden w-[75%]">
+              <span class="text-primary font-bold">ZYRO_OS:</span>
+              <span id="terminal-typing-text" class="text-white overflow-hidden whitespace-nowrap border-r border-transparent"></span>
+              <span class="terminal-cursor"></span>
+            </div>
+            <!-- Speed Ticker -->
+            <div class="flex items-center gap-1.5 flex-shrink-0 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#6367FF] animate-pulse"></span>
+              <span class="text-[8px] text-slate-400 uppercase font-bold">AI Active</span>
+            </div>
+          </div>
+
+          <!-- Processing Progress Tracker -->
+          <div class="bg-slate-50 border-b border-black/[0.03] px-4 py-2 flex items-center justify-between text-[9px] text-slate-500 font-medium">
+            <div class="flex items-center gap-2 flex-grow max-w-[70%]">
+              <span>Generating UI Layout</span>
+              <div class="flex-grow bg-slate-200 rounded-full h-1 overflow-hidden relative">
+                <div id="simulator-progress-fill" class="bg-primary h-full rounded-full transition-all duration-75" style="width: 0%"></div>
+              </div>
+            </div>
+            <span id="simulator-progress-percent" class="font-bold text-[#6367FF] tracking-widest text-[9px]">0%</span>
+          </div>
+
+          <!-- Live Output Preview Frame -->
+          <div id="dashboard-screen-content" class="flex-grow live-ui-preview transition-all duration-300 relative min-h-[300px]">
+            <!-- Rendered elements draw here dynamically via JS -->
+          </div>
+
+          <!-- Prompts Selector Drawer -->
+          <div class="p-3 border-t border-black/[0.04] bg-white flex flex-col gap-2">
+            <div class="text-[9px] font-bold text-slate-400 tracking-wider uppercase">Select prompt mockup to compile:</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button id="prompt-saas" type="button" class="text-[9.5px] font-semibold text-left p-2 rounded-xl border border-[#6367FF] bg-white shadow-sm transition-all focus:outline-none hover-trigger">
+                ⚡ SaaS App
+              </button>
+              <button id="prompt-commerce" type="button" class="text-[9.5px] font-semibold text-left p-2 rounded-xl border border-black/[0.05] bg-black/[0.02] transition-all focus:outline-none hover-trigger">
+                🛍️ Brand Drops
+              </button>
+              <button id="prompt-app" type="button" class="text-[9.5px] font-semibold text-left p-2 rounded-xl border border-black/[0.05] bg-black/[0.02] transition-all focus:outline-none hover-trigger">
+                📅 Tasks Tool
+              </button>
+            </div>
+            <!-- Bottom Generate Button -->
+            <button id="simulator-generate-btn" class="magnetic-btn hover-trigger w-full mt-1.5 py-2.5 bg-primary text-white rounded-xl text-[11px] font-bold shadow-md shadow-primary/10 hover:shadow-primary/20 transition-all flex items-center justify-center gap-1.5">
+              <span class="btn-text flex items-center gap-1">
+                Compile Custom Prompt
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.656 48.656 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7C4.047 9.547 4 10.768 4 12c0 1.232.046 2.453.138 3.662a4.006 4.006 0 00-3.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.092-1.21.138-2.43.138-3.662z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z"></path></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Trusted By Section -->
+  <section id="trusted-by" class="py-10 border-y border-black/[0.04] bg-white relative z-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 mb-3 text-center">
+      <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Trusted by fast-scaling startups and design teams</span>
+    </div>
+    
+    <!-- Scrolling Marquee Block -->
+    <div class="relative w-full flex items-center overflow-hidden py-3">
+      <!-- Gradient masks on sides -->
+      <div class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+      
+      <div class="marquee-content flex gap-16 md:gap-24 text-slate-400 font-semibold text-[15px] items-center">
+        <!-- Loop Item Group -->
+        <span class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="font-display font-extrabold text-lg text-slate-400">stripe</span></span>
+        <span class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="font-display font-bold text-lg tracking-tight">Vercel</span></span>
+        <span class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="font-display font-bold text-lg italic">Linear</span></span>
+        <span class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="font-display font-medium text-lg">Pitch</span></span>
+        <span class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="font-display font-extrabold text-lg tracking-wider text-slate-400">RAYCAST</span></span>
+        <span class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="font-display font-bold text-lg tracking-tighter">retool</span></span>
+        <span class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="font-display font-bold text-lg text-[#6367FF]">supabase</span></span>
+        
+        <!-- Duplicated for seamless loop -->
+        <span class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="font-display font-extrabold text-lg text-slate-400">stripe</span></span>
+        <span class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="font-display font-bold text-lg tracking-tight">Vercel</span></span>
+        <span class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="font-display font-bold text-lg italic">Linear</span></span>
+        <span class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="font-display font-medium text-lg">Pitch</span></span>
+        <span class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="font-display font-extrabold text-lg tracking-wider text-slate-400">RAYCAST</span></span>
+        <span class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="font-display font-bold text-lg tracking-tighter">retool</span></span>
+        <span class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="font-display font-bold text-lg text-[#6367FF]">supabase</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Services Section -->
+  <section id="services" class="py-24 px-6 relative z-10 bg-slate-50/20 reveal-section">
+    <div class="max-w-7xl mx-auto text-center flex flex-col items-center gap-4 mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#6367FF]/5 border border-[#6367FF]/10 rounded-full text-[11px] font-semibold text-primary tracking-wide">
+        Capabilities Grid
+      </div>
+      <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-darkText">
+        Engineered for absolute digital dominance.
+      </h2>
+      <p class="text-[14px] md:text-[16px] text-lightText max-w-xl">
+        We merge cutting-edge AI systems with elite human design aesthetics to provide products that load in milliseconds and convert visitors like magic.
+      </p>
+    </div>
+
+    <!-- 3x2 Bento grid configuration -->
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-grid-trigger">
+      
+      <!-- Card 1 -->
+      <div class="glass-panel glass-panel-hover rounded-3xl p-8 flex flex-col justify-between min-h-[260px] stagger-item hover-trigger bento-card">
+        <div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"></path></svg>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="text-xl font-bold text-darkText">AI Website Development</h3>
+          <p class="text-[13px] text-lightText leading-relaxed">
+            Ultra-fast static architectures driven by smart workflows, structured schema, and instant global CDN rendering templates.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="glass-panel glass-panel-hover rounded-3xl p-8 flex flex-col justify-between min-h-[260px] stagger-item hover-trigger bento-card">
+        <div class="w-12 h-12 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122l.738 2.213a.75.75 0 001.464 0l.738-2.213 2.213-.738a.75.75 0 000-1.464l-2.213-.738-.738-2.213a.75.75 0 00-1.464 0l-.738 2.213-2.213.738a.75.75 0 000 1.464l2.213.738z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M18.617 5.067l.214.642a.375.375 0 00.732 0l.214-.642.642-.214a.375.375 0 000-.732l-.642-.214-.214-.642a.375.375 0 00-.732 0l-.214.642-.642.214a.375.375 0 000 .732l.642.214zM18.617 18.617l.214.642a.375.375 0 00.732 0l.214-.642.642-.214a.375.375 0 000-.732l-.642-.214-.214-.642a.375.375 0 00-.732 0l-.214.642-.642.214a.375.375 0 000 .732l.642.214zM3.883 3.883l.214.642a.375.375 0 00.732 0l.214-.642.642-.214a.375.375 0 000-.732l-.642-.214-.214-.642a.375.375 0 00-.732 0l-.214.642-.642.214a.375.375 0 000 .732l.642.214z"></path></svg>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="text-xl font-bold text-darkText">SaaS UI/UX Design</h3>
+          <p class="text-[13px] text-lightText leading-relaxed">
+            Highly-curated, dark/light luxurious user dashboard architectures in Figma, mapped directly to scalable CSS design files.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="glass-panel glass-panel-hover rounded-3xl p-8 flex flex-col justify-between min-h-[260px] stagger-item hover-trigger bento-card">
+        <div class="w-12 h-12 rounded-2xl bg-accent/25 flex items-center justify-center text-[#6367FF] mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"></path></svg>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="text-xl font-bold text-darkText">AI Automation</h3>
+          <p class="text-[13px] text-lightText leading-relaxed">
+            Integration of automated onboarding steps, automated content creation, chat tools, and live data synchronization pipelines.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="glass-panel glass-panel-hover rounded-3xl p-8 flex flex-col justify-between min-h-[260px] stagger-item hover-trigger bento-card">
+        <div class="w-12 h-12 rounded-2xl bg-yellow-400/10 flex items-center justify-center text-yellow-600 mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.75m-3.75 3h3.75m-3.75 3h3.75m-3.75 3h3.75M10.5 20.25H6.75A2.25 2.25 0 014.5 18V6A2.25 2.25 0 016.75 3.75h10.5a2.25 2.25 0 012.25 2.25v12a2.25 2.25 0 01-2.25 2.25H12"></path></svg>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="text-xl font-bold text-darkText">Landing Page Design</h3>
+          <p class="text-[13px] text-lightText leading-relaxed">
+            Laser-focused copywriting coupled with premium interactive blocks constructed explicitly to convert visitors to leads.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="glass-panel glass-panel-hover rounded-3xl p-8 flex flex-col justify-between min-h-[260px] stagger-item hover-trigger bento-card">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-600 mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 21l8.904-4.43a1.902 1.902 0 00.896-1.603V4.96c0-1.042-.843-1.89-1.885-1.89H6.185C5.143 3.07 4.3 3.918 4.3 4.96v11.758c0 .668.35 1.28.917 1.614l4.596 2.673"></path></svg>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="text-xl font-bold text-darkText">Branding Systems</h3>
+          <p class="text-[13px] text-lightText leading-relaxed">
+            Modern vector mark designs, tailored light/dark system tokens, customized font configurations, and assets libraries.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="glass-panel glass-panel-hover rounded-3xl p-8 flex flex-col justify-between min-h-[260px] stagger-item hover-trigger bento-card">
+        <div class="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center text-red-600 mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.003 9.003 0 008.354-5.646 9.003 9.003 0 00-11.708-11.708A9.003 9.003 0 003 12c0 4.97 4.03 9 9 9z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="text-xl font-bold text-darkText">Web App Development</h3>
+          <p class="text-[13px] text-lightText leading-relaxed">
+            Robust Next.js or Vite database platforms, featuring smooth client routing, user profile systems, and custom database keys.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. AI Workflow Timeline Section -->
+  <section id="workflow" class="py-24 px-6 relative z-10 overflow-hidden reveal-section">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-16">
+      <div class="flex flex-col items-start gap-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/5 border border-primary/10 rounded-full text-[11px] font-semibold text-primary tracking-wide">
+          Engine Pipeline
+        </div>
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-darkText">
+          From concept to live in 24 hours.
+        </h2>
+      </div>
+      <p class="text-[14px] text-lightText max-w-sm">
+        We've engineered a continuous deployment sprint powered by localized LLMs to completely bypass normal weeks of agency bloat.
+      </p>
+    </div>
+
+    <!-- Futuristic Horizontal Stepper -->
+    <div id="workflow-timeline" class="max-w-7xl mx-auto relative py-12">
+      <!-- Glow connector beam (drawn by JS on scroll) -->
+      <div class="absolute top-[48px] left-0 w-full h-[2px] bg-slate-100 z-0">
+        <div id="timeline-scroll-beam" class="timeline-beam"></div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-8 relative z-10">
+        
+        <!-- Step 1 -->
+        <div class="timeline-step cursor-pointer group">
+          <div class="flex flex-col gap-4">
+            <div class="step-dot w-8 h-8 rounded-full border-2 border-slate-200 bg-white flex items-center justify-center text-[10px] font-bold text-slate-800 transition-all z-10 self-start md:self-auto hover-trigger">
+              1
+            </div>
+            <div class="step-inner-card glass-panel rounded-2xl p-5 border border-black/[0.04] opacity-75 transition-all">
+              <span class="text-[10px] uppercase font-bold tracking-widest text-[#8494FF]">Stage 01</span>
+              <h4 class="text-base font-bold text-darkText mt-1 mb-1.5 flex items-center gap-1.5">
+                Discovery
+              </h4>
+              <p class="text-[11.5px] text-lightText leading-relaxed">
+                Brief briefing on project parameters, requirements, and reference designs.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="timeline-step cursor-pointer group">
+          <div class="flex flex-col gap-4">
+            <div class="step-dot w-8 h-8 rounded-full border-2 border-slate-200 bg-white flex items-center justify-center text-[10px] font-bold text-slate-800 transition-all z-10 self-start md:self-auto hover-trigger">
+              2
+            </div>
+            <div class="step-inner-card glass-panel rounded-2xl p-5 border border-black/[0.04] opacity-75 transition-all">
+              <span class="text-[10px] uppercase font-bold tracking-widest text-[#8494FF]">Stage 02</span>
+              <h4 class="text-base font-bold text-darkText mt-1 mb-1.5 flex items-center gap-1.5">
+                AI Planning
+              </h4>
+              <p class="text-[11.5px] text-lightText leading-relaxed">
+                System generates product mapping and semantic design architectures.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="timeline-step cursor-pointer group">
+          <div class="flex flex-col gap-4">
+            <div class="step-dot w-8 h-8 rounded-full border-2 border-slate-200 bg-white flex items-center justify-center text-[10px] font-bold text-slate-800 transition-all z-10 self-start md:self-auto hover-trigger">
+              3
+            </div>
+            <div class="step-inner-card glass-panel rounded-2xl p-5 border border-black/[0.04] opacity-75 transition-all">
+              <span class="text-[10px] uppercase font-bold tracking-widest text-[#8494FF]">Stage 03</span>
+              <h4 class="text-base font-bold text-darkText mt-1 mb-1.5 flex items-center gap-1.5">
+                UI Generation
+              </h4>
+              <p class="text-[11.5px] text-lightText leading-relaxed">
+                Real-time compilation of luxury glass layouts, wireframes, and design variables.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="timeline-step cursor-pointer group">
+          <div class="flex flex-col gap-4">
+            <div class="step-dot w-8 h-8 rounded-full border-2 border-slate-200 bg-white flex items-center justify-center text-[10px] font-bold text-slate-800 transition-all z-10 self-start md:self-auto hover-trigger">
+              4
+            </div>
+            <div class="step-inner-card glass-panel rounded-2xl p-5 border border-black/[0.04] opacity-75 transition-all">
+              <span class="text-[10px] uppercase font-bold tracking-widest text-[#8494FF]">Stage 04</span>
+              <h4 class="text-base font-bold text-darkText mt-1 mb-1.5 flex items-center gap-1.5">
+                Development
+              </h4>
+              <p class="text-[11.5px] text-lightText leading-relaxed">
+                Code generation is verified, elements styled, and responsive checks applied.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="timeline-step cursor-pointer group">
+          <div class="flex flex-col gap-4">
+            <div class="step-dot w-8 h-8 rounded-full border-2 border-slate-200 bg-white flex items-center justify-center text-[10px] font-bold text-slate-800 transition-all z-10 self-start md:self-auto hover-trigger">
+              5
+            </div>
+            <div class="step-inner-card glass-panel rounded-2xl p-5 border border-black/[0.04] opacity-75 transition-all">
+              <span class="text-[10px] uppercase font-bold tracking-widest text-[#8494FF]">Stage 05</span>
+              <h4 class="text-base font-bold text-darkText mt-1 mb-1.5 flex items-center gap-1.5">
+                Launch
+              </h4>
+              <p class="text-[11.5px] text-lightText leading-relaxed">
+                Deploying to global edges, applying optimized structures, and SEO registration.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Case Studies Section (Asymmetric Bento Grid) -->
+  <section id="cases" class="py-24 px-6 relative z-10 bg-slate-50/20 reveal-section">
+    <div class="max-w-7xl mx-auto flex flex-col items-center text-center gap-4 mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/5 border border-primary/10 rounded-full text-[11px] font-semibold text-primary tracking-wide">
+        Selected Case Studies
+      </div>
+      <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-darkText">
+        Crafting modern digital monuments.
+      </h2>
+      <p class="text-[14px] md:text-[16px] text-lightText max-w-md">
+        Take an immersive look at recent live products we designed, automated, and launched for high-velocity teams.
+      </p>
+    </div>
+
+    <!-- Bento Asymmetric Grid -->
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 stagger-grid-trigger">
+      
+      <!-- Card 1: 2-Span Column (AETHER SaaS Dashboard) -->
+      <div class="lg:col-span-2 glass-panel rounded-3xl p-8 lg:p-10 flex flex-col justify-between min-h-[480px] stagger-item hover-trigger bento-card">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center h-full">
+          <!-- Text details -->
+          <div class="flex flex-col justify-between h-full py-2">
+            <div class="flex flex-col gap-2">
+              <span class="text-[10.5px] uppercase font-bold tracking-wider text-primary">01 / Fintech SaaS</span>
+              <h3 class="text-2xl lg:text-3xl font-extrabold text-darkText">Aether AI Dashboard</h3>
+              <p class="text-[13px] text-lightText leading-relaxed mt-2">
+                A premium, comprehensive financial workspace built for complex multi-currency orchestrators. Loaded with real-time analytics updates.
+              </p>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 mt-6">
+              <span class="bg-black/5 text-darkText text-[10px] font-semibold px-2.5 py-1 rounded-md">Next.js</span>
+              <span class="bg-black/5 text-darkText text-[10px] font-semibold px-2.5 py-1 rounded-md">Tailwind</span>
+              <span class="bg-black/5 text-darkText text-[10px] font-semibold px-2.5 py-1 rounded-md">Charts.js</span>
+            </div>
+          </div>
+          <!-- Real CSS interactive Preview Mockup -->
+          <div class="bento-img-container h-full min-h-[220px] bg-slate-50 rounded-2xl border border-black/[0.03] p-4 flex flex-col justify-between shadow-inner">
+            <div class="flex items-center justify-between border-b border-black/[0.04] pb-2 text-[8px] text-slate-400">
+              <span class="font-bold">AETHER_FINANCE</span>
+              <span class="text-emerald-500 font-bold">● System Normal</span>
+            </div>
+            <!-- Mock Invoice card -->
+            <div class="bg-white rounded-xl border border-black/[0.03] p-3 shadow-md flex flex-col gap-1.5 my-2">
+              <div class="flex justify-between items-center">
+                <span class="text-[8px] text-slate-400 uppercase font-bold">Total Receivables</span>
+                <span class="text-[8px] bg-emerald-50 text-emerald-500 font-bold px-1 rounded">+14.2%</span>
+              </div>
+              <span class="text-lg font-bold text-darkText font-display">$82,491.50</span>
+              <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-primary rounded-full w-2/3"></div>
+              </div>
+            </div>
+            <div class="bg-[#6367FF]/10 text-[#6367FF] rounded-lg py-2 px-3 text-[9px] font-bold flex justify-between items-center">
+              <span>Generate Q3 Statement</span>
+              <span>→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: 1-Span Column (VELOCE Fashion Store) -->
+      <div class="glass-panel rounded-3xl p-8 flex flex-col justify-between min-h-[480px] stagger-item hover-trigger bento-card">
+        <div class="flex flex-col gap-2">
+          <span class="text-[10.5px] uppercase font-bold tracking-wider text-primary">02 / E-Commerce</span>
+          <h3 class="text-2xl font-extrabold text-darkText">Veloce Streetwear</h3>
+          <p class="text-[13px] text-lightText leading-relaxed mt-1">
+            Holographic brand catalog with canvas sliding columns and dynamic product filters.
+          </p>
+        </div>
+        
+        <!-- Interactive card mockup -->
+        <div class="bento-img-container bg-gradient-to-tr from-[#FFDBFD] to-[#C9BEFF] rounded-2xl aspect-square flex items-center justify-center p-6 relative overflow-hidden shadow-inner my-6">
+          <div class="bg-white/80 backdrop-blur-md rounded-2xl border border-white p-3.5 shadow-lg flex flex-col gap-1.5 w-full max-w-[180px]">
+            <div class="aspect-square bg-slate-100 rounded-lg flex items-center justify-center text-lg shadow-sm">
+              👟
+            </div>
+            <span class="text-[10px] font-bold text-darkText leading-none mt-1">VELOCE Aero-90</span>
+            <div class="flex justify-between items-center">
+              <span class="text-[8px] text-lightText">White / Purple</span>
+              <span class="text-[10px] font-bold text-primary">$320</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-auto">
+          <span class="bg-black/5 text-darkText text-[10px] font-semibold px-2.5 py-1 rounded-md">Vite</span>
+          <span class="bg-black/5 text-darkText text-[10px] font-semibold px-2.5 py-1 rounded-md">GSAP Canvas</span>
+        </div>
+      </div>
+
+      <!-- Card 3: 1-Span Column (KORTEX Workspace) -->
+      <div class="glass-panel rounded-3xl p-8 flex flex-col justify-between min-h-[480px] stagger-item hover-trigger bento-card">
+        <div class="flex flex-col gap-2">
+          <span class="text-[10.5px] uppercase font-bold tracking-wider text-primary">03 / Productivity</span>
+          <h3 class="text-2xl font-extrabold text-darkText">Kortex Task Space</h3>
+          <p class="text-[13px] text-lightText leading-relaxed mt-1">
+            Generative task workspace designed specifically for remote tech sprints.
+          </p>
+        </div>
+        
+        <!-- Interactive card mockup -->
+        <div class="bento-img-container bg-slate-50 border border-black/[0.03] rounded-2xl p-4 flex flex-col gap-2 shadow-inner my-6">
+          <div class="bg-white rounded-xl border border-black/[0.03] p-2.5 shadow-sm flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
+            <span class="text-[9px] font-semibold text-darkText leading-none">Draft branding layout files</span>
+          </div>
+          <div class="bg-white rounded-xl border border-black/[0.03] p-2.5 shadow-sm flex items-center gap-2 border-l-2 border-l-[#6367FF]">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            <span class="text-[9px] font-semibold text-darkText leading-none">Review Next.js structure rules</span>
+          </div>
+          <div class="bg-white rounded-xl border border-black/[0.03] p-2.5 shadow-sm flex items-center gap-2 opacity-40">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+            <span class="text-[9px] font-semibold text-darkText leading-none line-through">Establish database cluster</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-auto">
+          <span class="bg-black/5 text-darkText text-[10px] font-semibold px-2.5 py-1 rounded-md">Vite</span>
+          <span class="bg-black/5 text-darkText text-[10px] font-semibold px-2.5 py-1 rounded-md">IndexedDB</span>
+        </div>
+      </div>
+
+      <!-- Card 4: 2-Span Column (NEXUS Node Explorer) -->
+      <div class="lg:col-span-2 glass-panel rounded-3xl p-8 lg:p-10 flex flex-col justify-between min-h-[480px] stagger-item hover-trigger bento-card">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center h-full">
+          <!-- Real CSS interactive Preview Mockup -->
+          <div class="bento-img-container h-full min-h-[220px] bg-gradient-to-tr from-[#6367FF]/10 via-[#FFDBFD]/30 to-[#8494FF]/10 rounded-2xl border border-black/[0.03] p-6 flex flex-col justify-between items-center relative overflow-hidden shadow-inner order-2 md:order-1">
+            <div class="absolute inset-0 flex items-center justify-center opacity-40">
+              <!-- abstract concentric rings -->
+              <div class="w-36 h-36 border border-[#6367FF]/40 rounded-full animate-pulse"></div>
+              <div class="absolute w-24 h-24 border border-dashed border-[#6367FF]/30 rounded-full"></div>
+            </div>
+            
+            <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-xl border border-white flex flex-col gap-1 w-full max-w-[190px] relative z-10">
+              <span class="text-[8px] uppercase tracking-wider text-slate-400 font-bold">NODE EXPLORER</span>
+              <span class="text-sm font-bold text-darkText font-display">Nexus Core-A</span>
+              <div class="flex items-center gap-1.5 text-[#6367FF] text-[8px] font-bold mt-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#6367FF] animate-ping"></span>
+                <span>Active Liquidity: $4.8M</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Text details -->
+          <div class="flex flex-col justify-between h-full py-2 order-1 md:order-2">
+            <div class="flex flex-col gap-2">
+              <span class="text-[10.5px] uppercase font-bold tracking-wider text-primary">04 / Web3 Protocol</span>
+              <h3 class="text-2xl lg:text-3xl font-extrabold text-darkText">Nexus Node Explorer</h3>
+              <p class="text-[13px] text-lightText leading-relaxed mt-2">
+                A highly-interactive 3D decentralized explorer detailing network status, node positions, and active digital transactions.
+              </p>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 mt-6">
+              <span class="bg-black/5 text-darkText text-[10px] font-semibold px-2.5 py-1 rounded-md">React Three Fiber</span>
+              <span class="bg-black/5 text-darkText text-[10px] font-semibold px-2.5 py-1 rounded-md">Vite</span>
+              <span class="bg-black/5 text-darkText text-[10px] font-semibold px-2.5 py-1 rounded-md">Tailwind</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. Why Choose ZYRO (Stats & Benefits) -->
+  <section id="why-us" class="py-24 px-6 relative z-10 bg-white reveal-section">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      
+      <!-- Left side - Stats Bento -->
+      <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+        
+        <div class="glass-panel rounded-2xl p-6 flex flex-col gap-1 border border-black/[0.04] shadow-sm hover:border-[#6367FF]/20 transition-all hover-trigger">
+          <span class="text-[11px] uppercase tracking-wider font-bold text-slate-400">Successfully Built</span>
+          <span class="text-4xl font-extrabold text-primary font-display">120+</span>
+          <span class="text-[12px] text-lightText font-semibold mt-1">High-velocity projects</span>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6 flex flex-col gap-1 border border-black/[0.04] shadow-sm hover:border-[#6367FF]/20 transition-all hover-trigger">
+          <span class="text-[11px] uppercase tracking-wider font-bold text-slate-400">Customer Love</span>
+          <span class="text-4xl font-extrabold text-[#111] font-display">98%</span>
+          <span class="text-[12px] text-lightText font-semibold mt-1">Satisfied tech founders</span>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6 flex flex-col gap-1 border border-black/[0.04] shadow-sm hover:border-[#6367FF]/20 transition-all hover-trigger">
+          <span class="text-[11px] uppercase tracking-wider font-bold text-slate-400">Average Speed</span>
+          <span class="text-4xl font-extrabold text-[#111] font-display">24h</span>
+          <span class="text-[12px] text-lightText font-semibold mt-1">Design-to-launch cycle</span>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6 flex flex-col gap-1 border border-black/[0.04] shadow-sm hover:border-[#6367FF]/20 transition-all hover-trigger">
+          <span class="text-[11px] uppercase tracking-wider font-bold text-slate-400">Average Rating</span>
+          <span class="text-4xl font-extrabold text-primary font-display">4.9</span>
+          <span class="text-[12px] text-lightText font-semibold mt-1">Out of 5 stars total</span>
+        </div>
+
+      </div>
+
+      <!-- Right side - Features list -->
+      <div class="lg:col-span-7 flex flex-col items-start gap-6 lg:pl-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#6367FF]/5 border border-[#6367FF]/10 rounded-full text-[11px] font-semibold text-primary tracking-wide">
+          Our Advantage
+        </div>
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-darkText leading-[1.1]">
+          Re-engineering web design from the ground up.
+        </h2>
+        <p class="text-[14px] md:text-[16px] text-lightText leading-relaxed">
+          Traditional digital agencies hire overhead managers, drag sprints into weeks, and recycle outdated components. ZYRO operates on pure, structured AI workflows designed to build custom landing pages in hours.
+        </p>
+
+        <!-- Dynamic feature bullets grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mt-4">
+          
+          <div class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary mt-0.5 flex-shrink-0">✓</span>
+            <div class="flex flex-col">
+              <span class="text-sm font-bold text-darkText">AI-powered workflow</span>
+              <span class="text-[11.5px] text-lightText leading-normal">Eliminates long conceptual delays.</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary mt-0.5 flex-shrink-0">✓</span>
+            <div class="flex flex-col">
+              <span class="text-sm font-bold text-darkText">Ultra-fast delivery</span>
+              <span class="text-[11.5px] text-lightText leading-normal">A complete responsive landing page in 24 hours.</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary mt-0.5 flex-shrink-0">✓</span>
+            <div class="flex flex-col">
+              <span class="text-sm font-bold text-darkText">Conversion-focused UI</span>
+              <span class="text-[11.5px] text-lightText leading-normal">Engineered to drive direct client clicks.</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary mt-0.5 flex-shrink-0">✓</span>
+            <div class="flex flex-col">
+              <span class="text-sm font-bold text-darkText">Premium animations</span>
+              <span class="text-[11.5px] text-lightText leading-normal">Silky transitions powered by GSAP and Lenis.</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary mt-0.5 flex-shrink-0">✓</span>
+            <div class="flex flex-col">
+              <span class="text-sm font-bold text-darkText">SEO optimized</span>
+              <span class="text-[11.5px] text-lightText leading-normal">Semantic HTML layouts for higher Google rankings.</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary mt-0.5 flex-shrink-0">✓</span>
+            <div class="flex flex-col">
+              <span class="text-sm font-bold text-darkText">Fully responsive</span>
+              <span class="text-[11.5px] text-lightText leading-normal">Pixel-perfect performance across mobile & tablets.</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Team Section -->
+  <section id="team" class="py-24 px-6 relative z-10 bg-slate-50/20 reveal-section">
+    <div class="max-w-7xl mx-auto flex flex-col items-center text-center gap-4 mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/5 border border-primary/10 rounded-full text-[11px] font-semibold text-primary tracking-wide">
+        Squad Core
+      </div>
+      <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-darkText">
+        Humans directing intelligent algorithms.
+      </h2>
+      <p class="text-[14px] md:text-[16px] text-lightText max-w-md">
+        Meet the digital architects, designers, and prompt developers directing our automation pipelines.
+      </p>
+    </div>
+
+    <!-- Floating profile grids -->
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 stagger-grid-trigger">
+      
+      <!-- Member 1 -->
+      <div class="glass-panel rounded-3xl p-6 border border-black/[0.04] shadow-sm flex flex-col items-center text-center gap-4 stagger-item hover-trigger">
+        <!-- Abstract gradient avatar -->
+        <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-[#6367FF] to-[#8494FF] p-1 shadow-md">
+          <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-2xl font-bold">
+            AR
+          </div>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <h3 class="text-lg font-bold text-darkText leading-none">Alex Rivera</h3>
+          <span class="text-[10px] uppercase font-bold tracking-widest text-[#8494FF]">FOUNDER & PRODUCT</span>
+        </div>
+        <p class="text-[12px] text-lightText leading-relaxed">
+          Pioneering AI systems mapping to frontend frameworks. Built platforms for Stripe & Apple.
+        </p>
+      </div>
+
+      <!-- Member 2 -->
+      <div class="glass-panel rounded-3xl p-6 border border-black/[0.04] shadow-sm flex flex-col items-center text-center gap-4 stagger-item hover-trigger">
+        <!-- Abstract gradient avatar -->
+        <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-[#FFDBFD] to-[#C9BEFF] p-1 shadow-md">
+          <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-2xl font-bold">
+            SC
+          </div>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <h3 class="text-lg font-bold text-darkText leading-none">Sophia Chen</h3>
+          <span class="text-[10px] uppercase font-bold tracking-widest text-[#8494FF]">LEAD UI/UX DESIGN</span>
+        </div>
+        <p class="text-[12px] text-lightText leading-relaxed">
+          Directs branding design aesthetics, ensuring pixel-perfect layout variables in standard UI.
+        </p>
+      </div>
+
+      <!-- Member 3 -->
+      <div class="glass-panel rounded-3xl p-6 border border-black/[0.04] shadow-sm flex flex-col items-center text-center gap-4 stagger-item hover-trigger">
+        <!-- Abstract gradient avatar -->
+        <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-[#6367FF] to-[#C9BEFF] p-1 shadow-md">
+          <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-2xl font-bold">
+            MV
+          </div>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <h3 class="text-lg font-bold text-darkText leading-none">Marcus Vance</h3>
+          <span class="text-[10px] uppercase font-bold tracking-widest text-[#8494FF]">AI ENGINEER</span>
+        </div>
+        <p class="text-[12px] text-lightText leading-relaxed">
+          Architects prompt processing pipelines, optimizing specialized LLM codes for high security.
+        </p>
+      </div>
+
+      <!-- Member 4 -->
+      <div class="glass-panel rounded-3xl p-6 border border-black/[0.04] shadow-sm flex flex-col items-center text-center gap-4 stagger-item hover-trigger">
+        <!-- Abstract gradient avatar -->
+        <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-[#8494FF] to-[#FFDBFD] p-1 shadow-md">
+          <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-2xl font-bold">
+            LK
+          </div>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <h3 class="text-lg font-bold text-darkText leading-none">Liam Kincaid</h3>
+          <span class="text-[10px] uppercase font-bold tracking-widest text-[#8494FF]">LEAD FULLSTACK DEV</span>
+        </div>
+        <p class="text-[12px] text-lightText leading-relaxed">
+          Oversees static code delivery, system checks, responsive structures, and database keys.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 9. Pricing Section -->
+  <section id="pricing" class="py-24 px-6 relative z-10 bg-white reveal-section">
+    <div class="max-w-7xl mx-auto flex flex-col items-center text-center gap-4 mb-12">
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/5 border border-primary/10 rounded-full text-[11px] font-semibold text-primary tracking-wide">
+        Flexible Pricing Plans
+      </div>
+      <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-darkText">
+        Transparent packages. Zero hidden costs.
+      </h2>
+      
+      <!-- Interactive billing switch toggler (Flat Rates vs Retainers) -->
+      <div class="flex items-center gap-3.5 mt-4 bg-slate-50 border border-black/[0.03] p-1.5 rounded-full">
+        <span id="label-project-rates" class="text-[11px] font-bold text-darkText hover-trigger cursor-pointer select-none">Flat Project Rates</span>
+        <!-- Custom Switch Checkbox -->
+        <label class="relative inline-flex items-center cursor-pointer hover-trigger">
+          <input type="checkbox" id="pricing-toggle-checkbox" class="sr-only peer">
+          <div class="w-10 h-5.5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-[#6367FF] h-6 w-11"></div>
+        </label>
+        <span id="label-monthly-retainers" class="text-[11px] font-semibold text-slate-400 hover-trigger cursor-pointer select-none">Monthly AI Sprint</span>
+      </div>
+    </div>
+
+    <!-- Pricing Cards Grid -->
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 stagger-grid-trigger items-stretch mt-6">
+      
+      <!-- Starter Card -->
+      <div class="glass-panel rounded-3xl p-8 flex flex-col justify-between min-h-[460px] border border-black/[0.04] shadow-sm stagger-item hover-trigger relative">
+        <div class="flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <span class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Best for early startups</span>
+            <h3 class="text-xl font-bold text-darkText">Starter Tier</h3>
+          </div>
+          <!-- Pricing figure -->
+          <div class="flex items-baseline gap-1">
+            <span id="price-starter" class="text-4xl font-extrabold font-display">$1,490</span>
+            <span id="period-starter" class="text-xs font-semibold text-lightText">/Project</span>
+          </div>
+          <p class="text-[12.5px] text-lightText leading-relaxed">
+            Quick, reliable deployment structure designed to launch standard high-aesthetic startup products in record speed.
+          </p>
+          <!-- Bullet details -->
+          <ul class="flex flex-col gap-3.5 text-[12px] border-t border-black/[0.04] pt-6 mt-2">
+            <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> 1 High-converting landing page</li>
+            <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> 24h Interactive UI delivery</li>
+            <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> 3 Custom static section animations</li>
+            <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> Integrated email marketing capture</li>
+            <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> Fully responsive mobile structures</li>
+          </ul>
+        </div>
+        <!-- Button actions -->
+        <button onclick="openOnboardingModal()" class="magnetic-btn hover-trigger w-full mt-8 py-3.5 bg-darkText hover:bg-primary text-white text-xs font-bold rounded-full transition-all shadow-[0_4px_12px_rgba(0,0,0,0.06)]">
+          <span class="btn-text">Start Starter Plan</span>
+        </button>
+      </div>
+
+      <!-- Pro Card (Most Popular Highlighted) -->
+      <div class="glass-panel rounded-3xl p-8 flex flex-col justify-between min-h-[460px] border-[#6367FF]/35 shadow-[0_20px_40px_rgba(99,103,255,0.06)] scale-[1.03] stagger-item hover-trigger relative">
+        <!-- Floating popular label -->
+        <div class="absolute -top-3.5 left-1/2 transform -translate-x-1/2 bg-primary text-white text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md">
+          Most Popular
+        </div>
+        <div class="flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <span class="text-[10px] uppercase font-bold tracking-widest text-[#8494FF]">Recommended for growth</span>
+            <h3 class="text-xl font-bold text-darkText">Pro Tier</h3>
+          </div>
+          <!-- Pricing figure -->
+          <div class="flex items-baseline gap-1">
+            <span id="price-pro" class="text-4xl font-extrabold font-display text-primary">$3,490</span>
+            <span id="period-pro" class="text-xs font-semibold text-lightText">/Project</span>
+          </div>
+          <p class="text-[12.5px] text-lightText leading-relaxed">
+            Complete high-fidelity solution loaded with complex backend structures, customized Figma maps, and advanced scroll frameworks.
+          </p>
+          <!-- Bullet details -->
+          <ul class="flex flex-col gap-3.5 text-[12px] border-t border-black/[0.04] pt-6 mt-2">
+            <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> Up to 5 Responsive pages</li>
+            <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> Advanced visual database panel hooks</li>
+            <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> Micro-interactions, magnetic nodes & trails</li>
+            <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> Complete structural custom branding package</li>
+            <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> 30 days Ongoing system maintenance support</li>
+          </ul>
+        </div>
+        <!-- Button actions -->
+        <button onclick="openOnboardingModal()" class="magnetic-btn hover-trigger w-full mt-8 py-3.5 bg-primary hover:bg-primary/95 text-white text-xs font-bold rounded-full transition-all shadow-[0_8px_24px_rgba(99,103,255,0.2)]">
+          <span class="btn-text">Start Pro Plan</span>
+        </button>
+      </div>
+
+      <!-- Enterprise Card -->
+      <div class="glass-panel rounded-3xl p-8 flex flex-col justify-between min-h-[460px] border border-black/[0.04] shadow-sm stagger-item hover-trigger relative">
+        <div class="flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <span class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Custom solutions for corporations</span>
+            <h3 class="text-xl font-bold text-darkText">Enterprise Tier</h3>
+          </div>
+          <!-- Pricing figure -->
+          <div class="flex items-baseline gap-1">
+            <span id="price-enterprise" class="text-4xl font-extrabold font-display">Custom</span>
+            <span id="period-enterprise" class="text-xs font-semibold text-lightText"></span>
+          </div>
+          <p class="text-[12.5px] text-lightText leading-relaxed">
+            For scaling digital enterprises and organizations that require deep custom security, custom databases, and ongoing sprints.
+          </p>
+          <!-- Bullet details -->
+          <ul class="flex flex-col gap-3.5 text-[12px] border-t border-black/[0.04] pt-6 mt-2">
+            <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> Custom dashboard or full platform development</li>
+            <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> Unlimited layout generations and code updates</li>
+            <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> Localized specialized LLM fine-tuning structures</li>
+            <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> Dedicated slack server support channel</li>
+            <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> 99.9% Edge CDN availability guarantee</li>
+          </ul>
+        </div>
+        <!-- Button actions -->
+        <a href="#booking" class="magnetic-btn hover-trigger w-full mt-8 py-3.5 bg-white hover:bg-slate-50 text-darkText text-xs font-bold rounded-full transition-all border border-black/[0.06] text-center flex items-center justify-center">
+          <span class="btn-text">Book Strategic Call</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 10. Testimonials Section (Auto-Scroll Carousel) -->
+  <section id="testimonials" class="py-24 px-6 relative z-10 bg-slate-50/20 reveal-section overflow-hidden">
+    <div class="max-w-7xl mx-auto flex flex-col items-center text-center gap-4 mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/5 border border-primary/10 rounded-full text-[11px] font-semibold text-primary tracking-wide">
+        Client Experiences
+      </div>
+      <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-darkText">
+        What forward-thinking founders are saying.
+      </h2>
+    </div>
+
+    <!-- Scrolling testimonial blocks horizontally -->
+    <div class="relative w-full flex items-center overflow-hidden py-4">
+      <div class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#F9F9FB] to-transparent z-10 pointer-events-none"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#F9F9FB] to-transparent z-10 pointer-events-none"></div>
+      
+      <div class="marquee-content flex gap-8 items-stretch">
+        
+        <!-- Review 1 -->
+        <div class="glass-panel rounded-2xl p-7 border border-black/[0.03] shadow-sm w-[350px] flex-shrink-0 flex flex-col justify-between">
+          <p class="text-[13px] text-lightText italic leading-relaxed">
+            "ZYRO completely flipped our understanding of design speed. We expected a simple MVP, but received an absolute premium custom SaaS platform inside 24 hours. Hands down recommend."
+          </p>
+          <div class="flex items-center gap-3 mt-6 pt-4 border-t border-black/[0.03]">
+            <div class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center font-bold text-xs">MK</div>
+            <div class="flex flex-col">
+              <span class="text-xs font-bold text-darkText leading-none">Mateo Kael</span>
+              <span class="text-[9px] text-slate-400 mt-1">Founder, Nexus Finance</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="glass-panel rounded-2xl p-7 border border-black/[0.03] shadow-sm w-[350px] flex-shrink-0 flex flex-col justify-between">
+          <p class="text-[13px] text-lightText italic leading-relaxed">
+            "The visual details, magnetic button offsets, and smooth scroll transitions make our landing page feel highly premium. It literally has twice the conversion rates of our older agency code."
+          </p>
+          <div class="flex items-center gap-3 mt-6 pt-4 border-t border-black/[0.03]">
+            <div class="w-9 h-9 rounded-full bg-[#FFDBFD] flex items-center justify-center font-bold text-xs">AS</div>
+            <div class="flex flex-col">
+              <span class="text-xs font-bold text-darkText leading-none">Amara Sterling</span>
+              <span class="text-[9px] text-slate-400 mt-1">Director of Design, Veloce Drops</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="glass-panel rounded-2xl p-7 border border-black/[0.03] shadow-sm w-[350px] flex-shrink-0 flex flex-col justify-between">
+          <p class="text-[13px] text-lightText italic leading-relaxed">
+            "Working with Alex and the ZYRO team was exceptionally straightforward. We booked an AI consultation, confirmed the prompts grid, and deployed to our DNS within the next day."
+          </p>
+          <div class="flex items-center gap-3 mt-6 pt-4 border-t border-black/[0.03]">
+            <div class="w-9 h-9 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-xs">JH</div>
+            <div class="flex flex-col">
+              <span class="text-xs font-bold text-darkText leading-none">Jason Hynes</span>
+              <span class="text-[9px] text-slate-400 mt-1">Tech Architect, Kortex Workspace</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="glass-panel rounded-2xl p-7 border border-black/[0.03] shadow-sm w-[350px] flex-shrink-0 flex flex-col justify-between">
+          <p class="text-[13px] text-lightText italic leading-relaxed">
+            "We were extremely skeptical of 24h delivery for an complex e-commerce project. But ZYRO's automated pipeline is incredibly real. They saved us weeks of typical agency arguments."
+          </p>
+          <div class="flex items-center gap-3 mt-6 pt-4 border-t border-black/[0.03]">
+            <div class="w-9 h-9 rounded-full bg-[#C9BEFF] flex items-center justify-center font-bold text-xs">TN</div>
+            <div class="flex flex-col">
+              <span class="text-xs font-bold text-darkText leading-none">Tariq Nader</span>
+              <span class="text-[9px] text-slate-400 mt-1">Co-Founder, Retro Apparel</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Duplicated to enable loops -->
+        <div class="glass-panel rounded-2xl p-7 border border-black/[0.03] shadow-sm w-[350px] flex-shrink-0 flex flex-col justify-between">
+          <p class="text-[13px] text-lightText italic leading-relaxed">
+            "ZYRO completely flipped our understanding of design speed. We expected a simple MVP, but received an absolute premium custom SaaS platform inside 24 hours. Hands down recommend."
+          </p>
+          <div class="flex items-center gap-3 mt-6 pt-4 border-t border-black/[0.03]">
+            <div class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center font-bold text-xs">MK</div>
+            <div class="flex flex-col">
+              <span class="text-xs font-bold text-darkText leading-none">Mateo Kael</span>
+              <span class="text-[9px] text-slate-400 mt-1">Founder, Nexus Finance</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Calendly Booking Section (Simulator) -->
+  <section id="booking" class="py-24 px-6 relative z-10 bg-white reveal-section">
+    <div class="max-w-5xl mx-auto glass-panel rounded-4xl p-8 md:p-12 border border-black/[0.04] shadow-[0_32px_64px_rgba(99,103,255,0.04)] relative">
+      
+      <!-- Inside Success Box -->
+      <div id="calendar-success-screen" class="absolute inset-0 bg-white/95 backdrop-blur-md rounded-4xl z-30 flex flex-col items-center justify-center text-center p-8 opacity-0 pointer-events-none scale-[0.95] transition-all duration-300">
+        <div class="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 mb-4 animate-bounce">
+          ✓
+        </div>
+        <h3 class="text-2xl font-extrabold text-darkText font-display">Strategy Call Confirmed!</h3>
+        <p class="text-[13.5px] text-lightText mt-2 max-w-sm">
+          Awesome! We have booked your strategic session. A custom invite link has been generated and dispatched to your email.
+        </p>
+        <div class="bg-slate-50 border border-black/[0.04] rounded-2xl py-3 px-6 text-sm font-semibold text-slate-700 mt-6 mb-8">
+          📅 Proposed: <span id="success-time-slot" class="text-primary font-bold">June 15, 2026 at 10:30 AM (EST)</span>
+        </div>
+        <button id="close-success-btn" class="magnetic-btn hover-trigger bg-primary text-white font-bold text-xs px-6 py-3 rounded-full transition-all">
+          <span class="btn-text">Back to Home</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+        
+        <!-- Left Side Information -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-6 pr-4">
+          <div class="flex flex-col gap-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/5 border border-primary/10 rounded-full text-[11px] font-semibold text-primary tracking-wide self-start">
+              Consultation
+            </div>
+            <h3 class="text-3xl font-extrabold text-darkText leading-none font-display">Book a free AI strategy call.</h3>
+            <p class="text-[13px] text-lightText leading-relaxed mt-2">
+              Let's talk through your business parameters, design preferences, database structures, and dynamic dashboard timelines. In 15 minutes, we'll map out your deployment strategy.
+            </p>
+          </div>
+
+          <!-- Feature tags -->
+          <div class="flex flex-col gap-3 text-[11px] font-medium text-slate-500 border-t border-black/[0.04] pt-6 mt-4">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#6367FF]"></span>
+              <span>15 Minutes Video Conference</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#6367FF]"></span>
+              <span>Actionable Strategy Deliverable</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#6367FF]"></span>
+              <span>Direct access to Lead Product Architect</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side - Interactive Simulated Calendly -->
+        <div class="lg:col-span-7 bg-slate-50/50 rounded-3xl border border-black/[0.03] p-6 flex flex-col gap-4">
+          <div class="flex justify-between items-center border-b border-black/[0.04] pb-3">
+            <span id="calendar-month-year" class="text-xs font-bold text-darkText tracking-wide">June 2026</span>
+            <span class="text-[9px] uppercase tracking-widest text-[#8494FF] font-bold">Simulated Widget</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            <!-- Calendar Days -->
+            <div class="flex flex-col gap-2">
+              <div class="grid grid-cols-7 text-center text-[9px] uppercase tracking-wider text-slate-400 font-bold mb-1">
+                <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+              </div>
+              <div id="calendar-days-grid" class="grid grid-cols-7 gap-y-1.5 justify-items-center">
+                <!-- Days buttons generated dynamically by JS -->
+              </div>
+            </div>
+
+            <!-- Timeslots & Confirm row -->
+            <div class="flex flex-col gap-4 justify-between h-full min-h-[180px]">
+              <div id="calendar-slots-panel" class="grid grid-cols-2 gap-2 text-center hidden">
+                <!-- Filled dynamically by selecting dates -->
+              </div>
+              <div id="calendar-empty-notice" class="flex items-center justify-center text-center h-28 border border-dashed border-black/[0.05] rounded-2xl text-[10px] text-slate-400">
+                Click a day on the calendar to see available slots
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-t border-black/[0.04] pt-4 mt-2 gap-4">
+            <div id="booking-selection-details">
+              <span class="text-slate-400 text-[10px]">👈 Click a day on the calendar to start...</span>
+            </div>
+            <!-- Booking Confirmation Trigger -->
+            <button id="submit-booking-btn" disabled class="magnetic-btn hover-trigger bg-primary opacity-50 cursor-not-allowed text-white font-bold text-xs px-6 py-3 rounded-full flex items-center gap-1.5 transition-all self-end sm:self-auto">
+              <span class="btn-text">Confirm Booking</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. FAQ Section -->
+  <section id="faq" class="py-24 px-6 relative z-10 bg-slate-50/20 reveal-section">
+    <div class="max-w-3xl mx-auto">
+      
+      <div class="text-center flex flex-col items-center gap-4 mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/5 border border-primary/10 rounded-full text-[11px] font-semibold text-primary tracking-wide">
+          Help Desk
+        </div>
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-darkText">
+          Frequently Answered.
+        </h2>
+      </div>
+
+      <!-- Accordion Grid -->
+      <div class="flex flex-col gap-4 stagger-grid-trigger">
+        
+        <!-- FAQ 1 -->
+        <div class="faq-item glass-panel rounded-3xl border border-black/[0.04] shadow-sm stagger-item hover-trigger">
+          <button class="faq-trigger w-full text-left px-8 py-6 font-bold text-darkText text-base md:text-lg flex items-center justify-between gap-4 focus:outline-none">
+            <span>How fast is delivery?</span>
+            <span class="faq-chevron text-slate-400 font-display transition-transform duration-300">▼</span>
+          </button>
+          <div class="faq-content px-8">
+            <p class="text-[13px] text-lightText leading-relaxed">
+              Our average landing page or static SaaS design takes precisely 24 hours to design, configure, review, and compile. Complex Next.js dashboard projects with deep database clusters require a few extra days, which we clear up inside our discovery briefings.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item glass-panel rounded-3xl border border-black/[0.04] shadow-sm stagger-item hover-trigger">
+          <button class="faq-trigger w-full text-left px-8 py-6 font-bold text-darkText text-base md:text-lg flex items-center justify-between gap-4 focus:outline-none">
+            <span>What technologies do you use?</span>
+            <span class="faq-chevron text-slate-400 font-display transition-transform duration-300">▼</span>
+          </button>
+          <div class="faq-content px-8">
+            <p class="text-[13px] text-lightText leading-relaxed">
+              We focus on absolute performance velocity. For static landing pages, we build completely custom HTML/Tailwind CSS shells loaded with high-end native Javascript. For full applications, we employ clean Next.js architectures, modern Supabase or PostgreSQL database frames, and premium animation engines like GSAP and Lenis.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item glass-panel rounded-3xl border border-black/[0.04] shadow-sm stagger-item hover-trigger">
+          <button class="faq-trigger w-full text-left px-8 py-6 font-bold text-darkText text-base md:text-lg flex items-center justify-between gap-4 focus:outline-none">
+            <span>Do you build SaaS products?</span>
+            <span class="faq-chevron text-slate-400 font-display transition-transform duration-300">▼</span>
+          </button>
+          <div class="faq-content px-8">
+            <p class="text-[13px] text-lightText leading-relaxed">
+              Yes, we specialize in high-end design layouts for SaaS products. We can take a rough feature idea or paper list, generate responsive wireframes in Figma, and build functional, interactive user workspaces linked directly to modern API terminals.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item glass-panel rounded-3xl border border-black/[0.04] shadow-sm stagger-item hover-trigger">
+          <button class="faq-trigger w-full text-left px-8 py-6 font-bold text-darkText text-base md:text-lg flex items-center justify-between gap-4 focus:outline-none">
+            <span>Is the website mobile responsive?</span>
+            <span class="faq-chevron text-slate-400 font-display transition-transform duration-300">▼</span>
+          </button>
+          <div class="faq-content px-8">
+            <p class="text-[13px] text-lightText leading-relaxed">
+              Absolutely. Every single grid, card, navigation block, and layout is constructed explicitly using modern fluid styling templates, rendering perfectly on tiny mobile screens, medium tablets, and extra-wide desktop monitors alike.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item glass-panel rounded-3xl border border-black/[0.04] shadow-sm stagger-item hover-trigger">
+          <button class="faq-trigger w-full text-left px-8 py-6 font-bold text-darkText text-base md:text-lg flex items-center justify-between gap-4 focus:outline-none">
+            <span>Can you redesign existing websites?</span>
+            <span class="faq-chevron text-slate-400 font-display transition-transform duration-300">▼</span>
+          </button>
+          <div class="faq-content px-8">
+            <p class="text-[13px] text-lightText leading-relaxed">
+              Yes, we frequently audit old slow platforms, strip out heavy legacy code dependencies, design modern minimal glass frames, and port the brand elements into ultra-fast speed architectures.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 13. Final CTA Section -->
+  <section id="final-cta" class="py-24 px-6 relative z-10 bg-white reveal-section">
+    <div id="final-cta-container" class="max-w-7xl mx-auto rounded-4xl bg-gradient-to-tr from-[#6367FF] via-[#8494FF] to-[#FFDBFD] p-12 md:p-20 text-center flex flex-col items-center justify-center gap-6 relative overflow-hidden shadow-[0_24px_64px_rgba(99,103,255,0.25)] hover-trigger">
+      
+      <!-- concentric background vector -->
+      <div class="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col items-center gap-4">
+        <h2 class="text-4xl md:text-6xl font-extrabold text-white leading-tight font-display tracking-tight max-w-2xl">
+          Let’s build the future of your brand.
+        </h2>
+        <p class="text-sm md:text-base text-white/85 max-w-md font-medium">
+          Ready to launch your high-converting product? Choose our Pro Tier or lock in a strategic call to start.
+        </p>
+        
+        <div class="flex flex-wrap items-center justify-center gap-4 mt-6">
+          <button onclick="openOnboardingModal()" class="magnetic-btn hover-trigger bg-white text-[#6367FF] font-bold text-sm px-8 py-4.5 rounded-full shadow-lg hover:shadow-xl transition-all">
+            <span class="btn-text">Start Your Project</span>
+          </button>
+          <a href="#booking" class="magnetic-btn hover-trigger bg-white/10 hover:bg-white/20 text-white font-bold text-sm px-8 py-4.5 rounded-full border border-white/25 shadow-sm transition-all">
+            <span class="btn-text">Book Free AI Audit</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 14. Footer -->
+  <footer id="footer" class="py-16 px-6 relative z-10 border-t border-black/[0.04] bg-slate-50/20 text-[13px] text-lightText">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+      
+      <!-- Col 1 - Info -->
+      <div class="flex flex-col gap-4">
+        <span class="font-display font-extrabold tracking-tighter text-xl text-darkText">ZYRO<span class="text-primary">.</span></span>
+        <p class="leading-relaxed">
+          Future-ready websites powered by AI. Designed with minimal luxury aesthetic, automated to compile in 24 hours.
+        </p>
+        <span class="font-bold text-darkText mt-2">hello@zyro.ai</span>
+      </div>
+
+      <!-- Col 2 - Navigation -->
+      <div class="flex flex-col gap-3">
+        <span class="font-bold text-darkText uppercase tracking-wider text-[10px]">Agency Sitemaps</span>
+        <a href="#services" class="hover:text-primary transition-colors hover-trigger">Capabilities Grid</a>
+        <a href="#workflow" class="hover:text-primary transition-colors hover-trigger">Workflow Stepper</a>
+        <a href="#cases" class="hover:text-primary transition-colors hover-trigger">Case Studies Bento</a>
+        <a href="#pricing" class="hover:text-primary transition-colors hover-trigger">Transparent Pricing</a>
+      </div>
+
+      <!-- Col 3 - Legal -->
+      <div class="flex flex-col gap-3">
+        <span class="font-bold text-darkText uppercase tracking-wider text-[10px]">Legal frameworks</span>
+        <span>Privacy Policy Agreement</span>
+        <span>Standard Terms of Deployment</span>
+        <span>Automated Data Sourcing</span>
+        <span>Cookies Parameters</span>
+      </div>
+
+      <!-- Col 4 - Newsletter -->
+      <div class="flex flex-col gap-3">
+        <span class="font-bold text-darkText uppercase tracking-wider text-[10px]">Get AI Sprints Newsletter</span>
+        <p class="leading-relaxed mb-2">Weekly briefs detailing top custom design widgets and generative dashboards.</p>
+        <div class="flex gap-2">
+          <input type="email" placeholder="email@domain.com" class="border border-black/[0.08] px-4 py-2.5 rounded-xl bg-white w-full focus:outline-none focus:border-primary text-xs shadow-sm">
+          <button type="button" class="bg-primary hover:bg-primary/95 text-white text-xs font-bold px-4 rounded-xl shadow-md transition-colors hover-trigger">Join</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Copyright details -->
+    <div class="max-w-7xl mx-auto border-t border-black/[0.04] pt-8 mt-12 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <span>© 2026 ZYRO. All absolute designs reserved. Made with specialized AI intelligence.</span>
+      <div class="flex gap-6 font-semibold">
+        <span class="hover:text-darkText transition-colors cursor-pointer hover-trigger">Twitter / X</span>
+        <span class="hover:text-darkText transition-colors cursor-pointer hover-trigger">LinkedIn</span>
+        <span class="hover:text-darkText transition-colors cursor-pointer hover-trigger">Dribbble</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 15. Dynamic Interactive Project Onboarding Modal -->
+  <div id="onboarding-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-md flex items-center justify-center p-6 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-white rounded-3xl w-full max-w-lg border border-black/[0.05] p-8 shadow-[0_24px_64px_rgba(0,0,0,0.15)] flex flex-col gap-6 relative transform scale-[0.96] transition-transform duration-300">
+      
+      <!-- Close button -->
+      <button onclick="closeOnboardingModal()" class="absolute top-4 right-4 text-slate-400 hover:text-darkText text-base font-bold w-8 h-8 rounded-full border border-black/[0.04] hover:bg-slate-50 flex items-center justify-center focus:outline-none hover-trigger">
+        ✕
+      </button>
+
+      <!-- Step Indicator bar -->
+      <div class="flex items-center justify-between border-b border-black/[0.04] pb-4">
+        <div class="flex items-center gap-1.5">
+          <span class="font-display font-extrabold tracking-tighter text-lg text-darkText">ZYRO<span class="text-primary">.</span></span>
+          <span class="text-slate-300 font-normal">|</span>
+          <span class="text-[10px] uppercase font-bold tracking-widest text-[#8494FF]">Project Builder</span>
+        </div>
+        <span id="onboarding-step-indicator" class="text-[10.5px] uppercase font-bold tracking-wider text-slate-400">Step 1 of 3</span>
+      </div>
+
+      <!-- Step content screen 1 (Project Type Choice) -->
+      <div id="modal-step-1" class="flex flex-col gap-4">
+        <h3 class="text-xl font-bold text-darkText leading-tight">What format of digital experience are we crafting?</h3>
+        <p class="text-[12.5px] text-lightText leading-relaxed">
+          Select the primary visual channel. Our automated generators will tailor templates to fit:
+        </p>
+        <div class="grid grid-cols-2 gap-3 mt-2">
+          <button onclick="selectProjectType('landing')" class="modal-choice-btn border border-[#6367FF] bg-[#6367FF]/5 rounded-2xl p-4 text-left hover:border-primary transition-all flex flex-col gap-1.5 focus:outline-none hover-trigger">
+            <span class="text-lg">⚡</span>
+            <span class="text-xs font-bold text-darkText">Landing Page</span>
+            <span class="text-[10px] text-lightText leading-tight">High converting single page layout.</span>
+          </button>
+          <button onclick="selectProjectType('saas')" class="modal-choice-btn border border-black/[0.05] rounded-2xl p-4 text-left hover:border-primary transition-all flex flex-col gap-1.5 focus:outline-none hover-trigger">
+            <span class="text-lg">📊</span>
+            <span class="text-xs font-bold text-darkText">SaaS Workspace</span>
+            <span class="text-[10px] text-lightText leading-tight">Complex user tools and details graphs.</span>
+          </button>
+          <button onclick="selectProjectType('store')" class="modal-choice-btn border border-black/[0.05] rounded-2xl p-4 text-left hover:border-primary transition-all flex flex-col gap-1.5 focus:outline-none hover-trigger">
+            <span class="text-lg">🛍️</span>
+            <span class="text-xs font-bold text-darkText">Brand Store</span>
+            <span class="text-[10px] text-lightText leading-tight">Infinite sliding e-commerce columns.</span>
+          </button>
+          <button onclick="selectProjectType('webapp')" class="modal-choice-btn border border-black/[0.05] rounded-2xl p-4 text-left hover:border-primary transition-all flex flex-col gap-1.5 focus:outline-none hover-trigger">
+            <span class="text-lg">🔮</span>
+            <span class="text-xs font-bold text-darkText">Custom Portal</span>
+            <span class="text-[10px] text-lightText leading-tight">Unique dynamic API database pipelines.</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step content screen 2 (Form details) -->
+      <div id="modal-step-2" class="flex flex-col gap-4 hidden">
+        <h3 class="text-xl font-bold text-darkText leading-tight">Tell us about your brand vision.</h3>
+        <p class="text-[12.5px] text-lightText leading-relaxed">
+          Provide some basic parameters. Our AI pipeline reads these guidelines to frame initial CSS styles:
+        </p>
+        <div class="flex flex-col gap-3.5 mt-2">
+          <div class="flex flex-col gap-1">
+            <label class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Brand Name</label>
+            <input type="text" id="onboarding-input-name" placeholder="AETHER INC." class="border border-black/[0.08] px-4 py-2.5 rounded-xl bg-slate-50 focus:bg-white w-full focus:outline-none focus:border-primary text-xs shadow-sm">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Target Segment Description</label>
+            <textarea id="onboarding-input-desc" rows="3" placeholder="Scaling financial tech platform prioritizing sleek minimalist design templates..." class="border border-black/[0.08] px-4 py-2.5 rounded-xl bg-slate-50 focus:bg-white w-full focus:outline-none focus:border-primary text-xs shadow-sm resize-none"></textarea>
+          </div>
+        </div>
+        <div class="flex justify-between items-center mt-4">
+          <button onclick="goToOnboardingStep(1)" class="text-xs font-semibold text-slate-400 hover:text-darkText hover-trigger">← Back</button>
+          <button onclick="submitOnboardingData()" class="magnetic-btn hover-trigger bg-primary text-white text-xs font-bold px-6 py-3 rounded-full shadow-md">
+            <span class="btn-text">Generate Sprints →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step content screen 3 (Success State) -->
+      <div id="modal-step-3" class="flex flex-col items-center text-center gap-4 hidden py-6">
+        <div class="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 mb-2 animate-bounce">
+          ✓
+        </div>
+        <h3 class="text-2xl font-extrabold text-darkText font-display">Project Blueprint Initialized!</h3>
+        <p class="text-[13.5px] text-lightText max-w-sm">
+          Awesome! The AI Web Agency pipeline is processing your brand parameters. Our core architect will contact you in a heartbeat.
+        </p>
+        <div class="bg-slate-50 border border-black/[0.04] rounded-2xl py-3.5 px-6 text-xs text-slate-500 font-medium mt-4">
+          ⚙ Generated: <span class="text-primary font-bold">ZYRO_Onboarding_Key: Z_2026_x82f</span>
+        </div>
+        <button onclick="closeOnboardingModal()" class="magnetic-btn hover-trigger bg-darkText text-white font-bold text-xs px-8 py-3.5 rounded-full mt-6">
+          <span class="btn-text">Enter Workspace Dashboard</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Loading Animation Packages (GSAP, ScrollTrigger, Lenis) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  
+  <!-- Custom JavaScript Logics -->
+  <script src="script.js"></script>
+  
+  <!-- Extra helper triggers inline for onboarding modal -->
+  <script>
+    let selectedType = 'landing';
+
+    function openOnboardingModal() {
+      const modal = document.getElementById("onboarding-modal");
+      const inner = modal.querySelector(".bg-white");
+      
+      modal.classList.remove("opacity-0", "pointer-events-none");
+      inner.classList.remove("scale-[0.96]");
+      inner.classList.add("scale-100");
+      
+      // Reset step state
+      goToOnboardingStep(1);
+      
+      // Pause lenis smooth scroll if active
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeOnboardingModal() {
+      const modal = document.getElementById("onboarding-modal");
+      const inner = modal.querySelector(".bg-white");
+      
+      modal.classList.add("opacity-0", "pointer-events-none");
+      inner.classList.remove("scale-100");
+      inner.classList.add("scale-[0.96]");
+      
+      // Resume scroll
+      document.body.style.overflow = "";
+    }
+
+    function selectProjectType(type) {
+      selectedType = type;
+      
+      // Update choice borders
+      const buttons = document.querySelectorAll(".modal-choice-btn");
+      buttons.forEach(btn => {
+        btn.classList.remove("border-[#6367FF]", "bg-[#6367FF]/5");
+        btn.classList.add("border-black/[0.05]");
+      });
+      
+      // Set current selected border style
+      event.currentTarget.classList.remove("border-black/[0.05]");
+      event.currentTarget.classList.add("border-[#6367FF]", "bg-[#6367FF]/5");
+      
+      // Advance to step 2 after brief cosmetic delay
+      setTimeout(() => {
+        goToOnboardingStep(2);
+      }, 250);
+    }
+
+    function goToOnboardingStep(step) {
+      const s1 = document.getElementById("modal-step-1");
+      const s2 = document.getElementById("modal-step-2");
+      const s3 = document.getElementById("modal-step-3");
+      const indicator = document.getElementById("onboarding-step-indicator");
+      
+      s1.classList.add("hidden");
+      s2.classList.add("hidden");
+      s3.classList.add("hidden");
+      
+      if (step === 1) {
+        s1.classList.remove("hidden");
+        indicator.innerText = "Step 1 of 3";
+      } else if (step === 2) {
+        s2.classList.remove("hidden");
+        indicator.innerText = "Step 2 of 3";
+      } else if (step === 3) {
+        s3.classList.remove("hidden");
+        indicator.innerText = "Complete";
+      }
+    }
+
+    function submitOnboardingData() {
+      const name = document.getElementById("onboarding-input-name").value;
+      const desc = document.getElementById("onboarding-input-desc").value;
+      
+      if (!name) {
+        alert("Please specify a Brand Name to start compiler parameters!");
+        return;
+      }
+      
+      // Proceed to Step 3 (Success)
+      goToOnboardingStep(3);
+    }
+  </script>
+</body>
+</html>
